@@ -6,7 +6,6 @@ function generarCodigosIniciales(prefijo, cantidad) {
     return codigos;
 }
 
-// 10 libros base en el registro de datos de JS (5 ejemplares con código independiente cada uno)
 const librosPorDefecto = [
     {
         id: 1,
@@ -90,10 +89,8 @@ const librosPorDefecto = [
     }
 ];
 
-// Registro en memoria de libros agregados durante la sesión (no se tocan los registros base)
 const librosAgregados = [];
 
-// Copia visible en pantalla (las eliminaciones afectan solo a esta vista y se recuperan al recargar)
 let catalogoVisible = [];
 let idLibroActivo = null;
 
@@ -288,7 +285,6 @@ function quitarCodigo(indice) {
     mostrarLibros();
 }
 
-// Eliminación temporal en la vista actual: se recupera al actualizar la página
 function eliminarLibro(id) {
     catalogoVisible = catalogoVisible.filter((l) => l.id !== id);
     mostrarLibros();
@@ -319,6 +315,5 @@ enlacesCategoriaMenu.forEach((enlace) => {
     });
 });
 
-// Inicializa el catálogo desde los registros de JS al cargar o actualizar la página
 catalogoVisible = construirCatalogoDesdeRegistros();
 mostrarLibros();
