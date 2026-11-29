@@ -1,17 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const formulario = document.getElementById('formulario-registro');
-    const cuerpoTabla = document.getElementById('cuerpo-tabla-registros');
-    const buscador = document.getElementById('buscador-registro');
+    const formularioMonitor = document.getElementById('formulario-registro');
+    const cuerpoTablaMonitor = document.getElementById('cuerpo-tabla-registros');
+    const buscadorMonitor = document.getElementById('buscador-registro');
     const btnGuardarTexto = document.querySelector('#btn-guardar .texto-boton');
-    const botonesFiltro = document.querySelectorAll('.btn-filtro');
+    const botonesFiltroMonitor = document.querySelectorAll('.btn-filtro');
     const radiosTipo = document.querySelectorAll('input[name="tipo-registro"]');
     const camposCursoDivision = document.getElementById('campos-curso-division');
     const inputCurso = document.getElementById('curso');
     const inputDivision = document.getElementById('division');
 
-    const CLAVE_ALMACENAMIENTO = 'registros_biblioteca_etp';
+    const CLAVE_MONITOR = 'monitor_registros_biblioteca_etp';
 
-    const registrosIniciales = [
+    const registrosBaseMonitor = [
         { id: 1001, tipo: 'Alumno/a', dni: '45812390', nombre: 'Valentín', apellido: 'Mamani', sexo: 'Masculino', correo: 'valentin.mamani@etp.edu.ar', telefono: '3884120911', curso: '1°', division: '2ª' },
         { id: 1002, tipo: 'Alumno/a', dni: '46109482', nombre: 'Sofía', apellido: 'Quispe', sexo: 'Femenino', correo: 'sofia.quispe@etp.edu.ar', telefono: '3884551023', curso: '1°', division: '5ª' },
         { id: 1003, tipo: 'Alumno/a', dni: '45329811', nombre: 'Mateo', apellido: 'Tolaba', sexo: 'Masculino', correo: 'mateo.tolaba@etp.edu.ar', telefono: '3884893310', curso: '2°', division: '1ª' },
@@ -28,9 +28,29 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: 2004, tipo: 'Profesor/a', dni: '31876540', nombre: 'Patricia', apellido: 'Vargas', sexo: 'Femenino', correo: 'patricia.vargas@etp.edu.ar', telefono: '3884634455', curso: '', division: '' }
     ];
 
-    let registros = cargarRegistros();
-    let indiceEdicion = null;
-    let filtroActual = 'todos';
+    let registrosMonitor = iniciarMonitorRegistros();
+    let indiceEdicionMonitor = null;
+    let filtroActualMonitor = 'todos';
+
+    function iniciarMonitorRegistros() {
+        const almacenados = localStorage.getItem(CLAVE_MONITOR);
+        if (!almacenados) {
+            localStorage.setItem(CLAVE_MONITOR, JSON.stringify(registrosBaseMonitor));
+            return [...registrosBaseMonitor];
+        }
+
+        const parsed = JSON.parse(almacenados);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+            localStorage.setItem(CLAVE_MONITOR, JSON.stringify(registrosBaseMonitor));
+            return [...registrosBaseMonitor];
+        }
+
+        return parsed;
+    }
+
+    function guardarMonitorStorage() {
+        localStorage.setItem(CLAVE_MONITOR, JSON.stringify(registrosMonitor));
+    }
 
     function actualizarCamposCursoDivision() {
         const tipoSeleccionado = document.querySelector('input[name="tipo-registro"]:checked');
@@ -53,24 +73,11 @@ document.addEventListener('DOMContentLoaded', () => {
         radio.addEventListener('change', actualizarCamposCursoDivision);
     });
 
-    function cargarRegistros() {
-        const datosGuardados = localStorage.getItem(CLAVE_ALMACENAMIENTO);
-        if (datosGuardados === null) {
-            localStorage.setItem(CLAVE_ALMACENAMIENTO, JSON.stringify(registrosIniciales));
-            return [...registrosIniciales];
-        }
-        return JSON.parse(datosGuardados);
-    }
-
-    function guardarEnStorage() {
-        localStorage.setItem(CLAVE_ALMACENAMIENTO, JSON.stringify(registros));
-    }
-
-    function renderizarTabla(lista = registros) {
-        cuerpoTabla.innerHTML = '';
+    function renderizarMonitor(lista = registrosMonitor) {
+        cuerpoTablaMonitor.innerHTML = '';
 
         lista.forEach((registro) => {
-            const indiceReal = registros.findIndex((item) => item.id === registro.id);
+            const indiceReal = registrosMonitor.findIndex((item) => item.id === registro.id);
             const esProfesor = registro.tipo === 'Profesor/a';
             const textoCurso = esProfesor || !registro.curso ? '-' : registro.curso;
             const textoDivision = esProfesor || !registro.division ? '-' : registro.division;
@@ -92,15 +99,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 </td>
             `;
 
-            cuerpoTabla.appendChild(fila);
+            cuerpoTablaMonitor.appendChild(fila);
         });
     }
 
-    function filtrarRegistros() {
-        const texto = buscador.value.toLowerCase().trim();
+    function filtrarMonitor() {
+        const texto = buscadorMonitor.value.toLowerCase().trim();
 
-        const filtrados = registros.filter((registro) => {
-            const coincideTipo = filtroActual === 'todos' || registro.tipo === filtroActual;
+        const filtrados = registrosMonitor.filter((registro) => {
+            const coincideTipo = filtroActualMonitor === 'todos' || registro.tipo === filtroActualMonitor;
             const coincideTexto =
                 !texto ||
                 registro.dni.toLowerCase().includes(texto) ||
@@ -109,19 +116,19 @@ document.addEventListener('DOMContentLoaded', () => {
             return coincideTipo && coincideTexto;
         });
 
-        renderizarTabla(filtrados);
+        renderizarMonitor(filtrados);
     }
 
-    botonesFiltro.forEach((boton) => {
+    botonesFiltroMonitor.forEach((boton) => {
         boton.addEventListener('click', () => {
-            botonesFiltro.forEach((btn) => btn.classList.remove('activo'));
+            botonesFiltroMonitor.forEach((btn) => btn.classList.remove('activo'));
             boton.classList.add('activo');
-            filtroActual = boton.dataset.filtro;
-            filtrarRegistros();
+            filtroActualMonitor = boton.dataset.filtro;
+            filtrarMonitor();
         });
     });
 
-    formulario.addEventListener('submit', (evento) => {
+    formularioMonitor.addEventListener('submit', (evento) => {
         evento.preventDefault();
 
         const tipoSeleccionado = document.querySelector('input[name="tipo-registro"]:checked');
@@ -130,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const esProfesor = tipoValor === 'Profesor/a';
 
         const nuevoRegistro = {
-            id: indiceEdicion !== null ? registros[indiceEdicion].id : Date.now(),
+            id: indiceEdicionMonitor !== null ? registrosMonitor[indiceEdicionMonitor].id : Date.now(),
             tipo: tipoValor,
             sexo: sexoSeleccionado ? sexoSeleccionado.value : '',
             dni: document.getElementById('dni').value.trim(),
@@ -142,41 +149,41 @@ document.addEventListener('DOMContentLoaded', () => {
             division: esProfesor ? '' : inputDivision.value.trim()
         };
 
-        if (indiceEdicion !== null) {
-            registros[indiceEdicion] = nuevoRegistro;
-            indiceEdicion = null;
+        if (indiceEdicionMonitor !== null) {
+            registrosMonitor[indiceEdicionMonitor] = nuevoRegistro;
+            indiceEdicionMonitor = null;
             btnGuardarTexto.textContent = 'Guardar';
         } else {
-            registros.push(nuevoRegistro);
+            registrosMonitor.push(nuevoRegistro);
         }
 
-        guardarEnStorage();
-        filtrarRegistros();
-        formulario.reset();
+        guardarMonitorStorage();
+        filtrarMonitor();
+        formularioMonitor.reset();
         actualizarCamposCursoDivision();
     });
 
-    formulario.addEventListener('reset', () => {
-        indiceEdicion = null;
+    formularioMonitor.addEventListener('reset', () => {
+        indiceEdicionMonitor = null;
         btnGuardarTexto.textContent = 'Guardar';
         setTimeout(actualizarCamposCursoDivision, 0);
     });
 
-    cuerpoTabla.addEventListener('click', (evento) => {
+    cuerpoTablaMonitor.addEventListener('click', (evento) => {
         const boton = evento.target.closest('button');
         if (!boton) return;
 
         const indice = Number(boton.dataset.indice);
 
         if (boton.classList.contains('btn-eliminar')) {
-            registros.splice(indice, 1);
-            guardarEnStorage();
-            filtrarRegistros();
+            registrosMonitor.splice(indice, 1);
+            guardarMonitorStorage();
+            filtrarMonitor();
         }
 
         if (boton.classList.contains('btn-editar')) {
-            const registro = registros[indice];
-            indiceEdicion = indice;
+            const registro = registrosMonitor[indice];
+            indiceEdicionMonitor = indice;
 
             const radioTipo = document.querySelector(`input[name="tipo-registro"][value="${registro.tipo}"]`);
             if (radioTipo) radioTipo.checked = true;
@@ -195,12 +202,12 @@ document.addEventListener('DOMContentLoaded', () => {
             inputDivision.value = registro.tipo === 'Profesor/a' ? '' : registro.division;
 
             btnGuardarTexto.textContent = 'Actualizar';
-            formulario.scrollIntoView({ behavior: 'smooth' });
+            formularioMonitor.scrollIntoView({ behavior: 'smooth' });
         }
     });
 
-    buscador.addEventListener('input', filtrarRegistros);
+    buscadorMonitor.addEventListener('input', filtrarMonitor);
 
     actualizarCamposCursoDivision();
-    filtrarRegistros();
+    filtrarMonitor();
 });
