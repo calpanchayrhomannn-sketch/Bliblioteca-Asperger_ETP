@@ -1,3 +1,5 @@
+const CLAVE_CATALOGO = "catalogo_libros_biblioteca_etp";
+
 function generarCodigosIniciales(prefijo, cantidad) {
     const codigos = [];
     for (let i = 1; i <= cantidad; i++) {
@@ -95,11 +97,25 @@ let catalogoVisible = [];
 let idLibroActivo = null;
 
 function construirCatalogoDesdeRegistros() {
+    const guardado = localStorage.getItem(CLAVE_CATALOGO);
+    if (guardado) {
+        const parsed = JSON.parse(guardado);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+        }
+    }
+
     const combinados = [...librosAgregados, ...librosPorDefecto];
-    return combinados.map((libro) => ({
+    const inicial = combinados.map((libro) => ({
         ...libro,
         codigos: [...libro.codigos]
     }));
+    localStorage.setItem(CLAVE_CATALOGO, JSON.stringify(inicial));
+    return inicial;
+}
+
+function guardarCatalogoStorage() {
+    localStorage.setItem(CLAVE_CATALOGO, JSON.stringify(catalogoVisible));
 }
 
 const formularioLibro = document.getElementById("formulario-libro");
@@ -218,6 +234,7 @@ formularioLibro.addEventListener("submit", function (evento) {
         codigos: [...nuevoLibro.codigos]
     });
 
+    guardarCatalogoStorage();
     mostrarLibros();
     formularioLibro.reset();
     document.getElementById("cantidad-ejemplares").value = 5;
@@ -265,6 +282,7 @@ formularioNuevoCodigo.addEventListener("submit", function (evento) {
     }
 
     libro.codigos.push(nuevoCod);
+    guardarCatalogoStorage();
     codigoEjemplarNuevo.value = "";
     renderizarTablaCodigos();
     mostrarLibros();
@@ -280,12 +298,14 @@ function quitarCodigo(indice) {
     }
 
     libro.codigos.splice(indice, 1);
+    guardarCatalogoStorage();
     renderizarTablaCodigos();
     mostrarLibros();
 }
 
 function eliminarLibro(id) {
     catalogoVisible = catalogoVisible.filter((l) => l.id !== id);
+    guardarCatalogoStorage();
     mostrarLibros();
 }
 
