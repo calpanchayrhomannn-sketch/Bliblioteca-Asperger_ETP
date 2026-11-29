@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style-alumno.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Biblioteca ETP - Carga de Alumnos</title>
+</head>
+<body>
+    <header class="encabezado-principal">
+        <div class="logo-biblioteca">Biblioteca ETP</div>
+        <nav class="barra-navegacion">
+            <ul class="lista-navegacion">
+                <li class="item-menu">
+                    <a href="../Index.html" class="enlace-menu" data-categoria="Todas">Inicio</a>
+                </li>
+
+                <li class="item-menu item-desplegable">
+                    <a href="carga-libros.html" class="enlace-menu">Carga de Libros</a>
+                </li>
+
+                <li class="item-menu item-desplegable">
+                    <a href="carga-alumnos.html" class="enlace-menu">Carga de Alumnos</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+   <main class="contenedor-principal">
+        <!-- Sección del Formulario de Registro -->
+        <section class="tarjeta-formulario">
+            <h1 class="titulo-seccion">Registro</h1>
+            <form id="formulario-registro" class="formulario-carga">
+
+                <div class="fila-doble">
+                    <div class="grupo-campo">
+                        <span class="etiqueta-campo">Tipo de Registro</span>
+                        <div class="grupo-botones-opcion" role="group" aria-label="Tipo de Registro">
+                            <input type="radio" id="opcion-tipo-alumno" name="tipo-registro" value="alumno" class="input-opcion-radio" required>
+                            <label for="opcion-tipo-alumno" id="btn-tipo-alumno" class="boton-opcion" style="--color-seleccion: #2563eb;">
+                                <span class="indicador-marca" aria-hidden="true"></span>
+                                <span class="texto-boton">Alumno/a</span>
+                            </label>
+
+                            <input type="radio" id="opcion-tipo-profesor" name="tipo-registro" value="profesor" class="input-opcion-radio" required>
+                            <label for="opcion-tipo-profesor" id="btn-tipo-profesor" class="boton-opcion" style="--color-seleccion: #2563eb;">
+                                <span class="indicador-marca" aria-hidden="true"></span>
+                                <span class="texto-boton">Profesor/a</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <span class="etiqueta-campo">Sexo</span>
+                        <div class="grupo-botones-opcion" role="group" aria-label="Sexo">
+                            <input type="radio" id="opcion-sexo-masculino" name="sexo" value="masculino" class="input-opcion-radio" required>
+                            <label for="opcion-sexo-masculino" id="btn-sexo-masculino" class="boton-opcion" style="--color-seleccion: #0284c7;">
+                                <span class="indicador-marca" aria-hidden="true"></span>
+                                <span class="texto-boton">Masculino</span>
+                            </label>
+
+                            <input type="radio" id="opcion-sexo-femenino" name="sexo" value="femenino" class="input-opcion-radio" required>
+                            <label for="opcion-sexo-femenino" id="btn-sexo-femenino" class="boton-opcion" style="--color-seleccion: #db2777;">
+                                <span class="indicador-marca" aria-hidden="true"></span>
+                                <span class="texto-boton">Femenino</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="dni" class="etiqueta-campo">DNI</label>
+                    <input type="text" id="dni" name="dni" class="entrada-texto" required>
+                </div>
+
+                <div class="fila-doble">
+                    <div class="grupo-campo">
+                        <label for="nombre" class="etiqueta-campo">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" class="entrada-texto" required>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="apellido" class="etiqueta-campo">Apellido</label>
+                        <input type="text" id="apellido" name="apellido" class="entrada-texto" required>
+                    </div>
+                </div>
+
+                <div class="fila-doble">
+                    <div class="grupo-campo">
+                        <label for="correo" class="etiqueta-campo">Correo Electrónico</label>
+                        <input type="email" id="correo" name="correo" class="entrada-texto" required>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="telefono" class="etiqueta-campo">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" class="entrada-texto" required>
+                    </div>
+                </div>
+
+                <div class="fila-curso-division">
+                    <div class="grupo-campo">
+                        <label for="curso" class="etiqueta-campo">Curso Actual</label>
+                        <input type="text" id="curso" name="curso" class="entrada-texto" required>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="division" class="etiqueta-campo">División</label>
+                        <input type="text" id="division" name="division" class="entrada-texto" required>
+                    </div>
+                </div>
+
+                <div class="contenedor-botones">
+                    <button type="submit" id="btn-guardar" class="boton boton-primario" style="--color-boton: #2563eb;">
+                        <span class="texto-boton">Guardar</span>
+                    </button>
+                    <button type="reset" id="btn-limpiar" class="boton boton-secundario" style="--color-boton: #e2e8f0;">
+                        <span class="texto-boton">Limpiar</span>
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Sección del Listado -->
+        <section class="tarjeta-listado">
+            <div class="encabezado-listado">
+                <h2 class="titulo-seccion">Listado de Registros</h2>
+                <input type="text" id="buscador-registro" class="entrada-busqueda" placeholder="Buscar por DNI o Apellido...">
+            </div>
+
+            <div class="contenedor-tabla">
+                <table class="tabla-registros" id="tabla-registros">
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>DNI</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Sexo</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th>
+                            <th>Curso</th>
+                            <th>División</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla-registros">
+                        <!-- Aquí se insertarán las filas dinámicamente con JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
