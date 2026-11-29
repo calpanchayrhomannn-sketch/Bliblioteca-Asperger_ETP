@@ -28,7 +28,6 @@
     </header>
 
    <main class="contenedor-principal">
-        <!-- Sección del Formulario de Registro -->
         <section class="tarjeta-formulario">
             <h1 class="titulo-seccion">Registro</h1>
             <form id="formulario-registro" class="formulario-carga">
@@ -37,13 +36,13 @@
                     <div class="grupo-campo">
                         <span class="etiqueta-campo">Tipo de Registro</span>
                         <div class="grupo-botones-opcion" role="group" aria-label="Tipo de Registro">
-                            <input type="radio" id="opcion-tipo-alumno" name="tipo-registro" value="alumno" class="input-opcion-radio" required>
+                            <input type="radio" id="opcion-tipo-alumno" name="tipo-registro" value="Alumno/a" class="input-opcion-radio" required>
                             <label for="opcion-tipo-alumno" id="btn-tipo-alumno" class="boton-opcion" style="--color-seleccion: #2563eb;">
                                 <span class="indicador-marca" aria-hidden="true"></span>
                                 <span class="texto-boton">Alumno/a</span>
                             </label>
 
-                            <input type="radio" id="opcion-tipo-profesor" name="tipo-registro" value="profesor" class="input-opcion-radio" required>
+                            <input type="radio" id="opcion-tipo-profesor" name="tipo-registro" value="Profesor/a" class="input-opcion-radio" required>
                             <label for="opcion-tipo-profesor" id="btn-tipo-profesor" class="boton-opcion" style="--color-seleccion: #2563eb;">
                                 <span class="indicador-marca" aria-hidden="true"></span>
                                 <span class="texto-boton">Profesor/a</span>
@@ -54,13 +53,13 @@
                     <div class="grupo-campo">
                         <span class="etiqueta-campo">Sexo</span>
                         <div class="grupo-botones-opcion" role="group" aria-label="Sexo">
-                            <input type="radio" id="opcion-sexo-masculino" name="sexo" value="masculino" class="input-opcion-radio" required>
+                            <input type="radio" id="opcion-sexo-masculino" name="sexo" value="Masculino" class="input-opcion-radio" required>
                             <label for="opcion-sexo-masculino" id="btn-sexo-masculino" class="boton-opcion" style="--color-seleccion: #0284c7;">
                                 <span class="indicador-marca" aria-hidden="true"></span>
                                 <span class="texto-boton">Masculino</span>
                             </label>
 
-                            <input type="radio" id="opcion-sexo-femenino" name="sexo" value="femenino" class="input-opcion-radio" required>
+                            <input type="radio" id="opcion-sexo-femenino" name="sexo" value="Femenino" class="input-opcion-radio" required>
                             <label for="opcion-sexo-femenino" id="btn-sexo-femenino" class="boton-opcion" style="--color-seleccion: #db2777;">
                                 <span class="indicador-marca" aria-hidden="true"></span>
                                 <span class="texto-boton">Femenino</span>
@@ -98,7 +97,7 @@
                     </div>
                 </div>
 
-                <div class="fila-curso-division">
+                <div class="fila-curso-division" id="campos-curso-division">
                     <div class="grupo-campo">
                         <label for="curso" class="etiqueta-campo">Curso Actual</label>
                         <input type="text" id="curso" name="curso" class="entrada-texto" required>
@@ -122,10 +121,14 @@
             </form>
         </section>
 
-        <!-- Sección del Listado -->
         <section class="tarjeta-listado">
             <div class="encabezado-listado">
                 <h2 class="titulo-seccion">Listado de Registros</h2>
+                <div class="controles-filtro" id="controles-filtro">
+                    <button type="button" class="btn-accion btn-filtro activo" data-filtro="todos">Todos</button>
+                    <button type="button" class="btn-accion btn-filtro" data-filtro="Alumno/a">Alumnos</button>
+                    <button type="button" class="btn-accion btn-filtro" data-filtro="Profesor/a">Profesores</button>
+                </div>
                 <input type="text" id="buscador-registro" class="entrada-busqueda" placeholder="Buscar por DNI o Apellido...">
             </div>
 
@@ -146,11 +149,12 @@
                         </tr>
                     </thead>
                     <tbody id="cuerpo-tabla-registros">
-                        <!-- Aquí se insertarán las filas dinámicamente con JS -->
                     </tbody>
                 </table>
             </div>
         </section>
     </main>
+
+    <script src="../js/carga-alumnos.js"></script>
 </body>
 </html>
