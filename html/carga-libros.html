@@ -1,19 +1,25 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/style-carga.css">
-    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/style-carga.css">
+
     <title>Biblioteca ETP - Carga de Libros</title>
 </head>
 <body>
+
     <header class="encabezado-principal">
         <div class="logo-biblioteca">Biblioteca ETP</div>
+
         <nav class="barra-navegacion">
             <ul class="lista-navegacion">
+
                 <li class="item-menu">
-                    <a href="../Index.html" class="enlace-menu" data-categoria="Todas">Inicio</a>
+                    <a href="../index.html" class="enlace-menu" data-categoria="Todas">Inicio</a>
                 </li>
 
                 <li class="item-menu item-desplegable">
@@ -23,18 +29,22 @@
                 <li class="item-menu item-desplegable">
                     <a href="carga-alumnos.html" class="enlace-menu">Carga de Alumnos</a>
                 </li>
-                
+
                 <li class="item-menu">
-                    <a href="prestamos-libros.html" class="enlace-menu">Prestamo</a>
+                    <a href="prestamos.libros.html" class="enlace-menu">Préstamo</a>
                 </li>
+
             </ul>
         </nav>
     </header>
 
     <main class="contenedor-principal">
+
         <section class="seccion-formulario">
             <h2 class="titulo-seccion">Registrar Nuevo Libro</h2>
+
             <form id="formulario-libro" class="formulario-libro">
+
                 <div class="grupo-campo">
                     <label for="titulo-libro" class="etiqueta-campo">Título del libro *</label>
                     <input type="text" id="titulo-libro" class="entrada-texto" placeholder="Ej. Programación en Java" required>
@@ -74,16 +84,18 @@
                 <div class="acciones-formulario">
                     <button type="submit" class="boton-primario">Agregar al Catálogo</button>
                 </div>
+
             </form>
         </section>
 
         <section id="catalogo" class="seccion-catalogo">
+
             <div class="barra-herramientas-catalogo">
                 <h2 class="titulo-seccion">Catálogo de Libros (<span id="contador-libros">0</span>)</h2>
-                
+
                 <div class="controles-filtro">
                     <input type="text" id="buscador-libros" class="entrada-busqueda" placeholder="Buscar por título, autor o código...">
-                    
+
                     <select id="filtro-categoria" class="selector-filtro">
                         <option value="Todas">Todas las áreas</option>
                         <option value="Informática y Programación">Informática y Programación</option>
@@ -97,16 +109,21 @@
 
             <div id="grilla-libros" class="grilla-libros">
             </div>
+
         </section>
+
     </main>
 
     <div id="modal-codigos" class="fondo-modal oculto">
+
         <div class="contenido-modal">
+
             <div class="cabecera-modal">
                 <div>
                     <h3 id="modal-titulo-libro" class="titulo-modal">Códigos de Ejemplares</h3>
                     <p id="modal-subtitulo-libro" class="subtitulo-modal"></p>
                 </div>
+
                 <button type="button" id="boton-cerrar-modal" class="boton-cerrar">✕</button>
             </div>
 
@@ -126,6 +143,7 @@
                     <tbody id="cuerpo-tabla-codigos"></tbody>
                 </table>
             </div>
+
         </div>
     </div>
 
@@ -134,5 +152,6 @@
     </footer>
 
     <script src="../js/alacenamiento-libro.js"></script>
+
 </body>
 </html>
