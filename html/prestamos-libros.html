@@ -1,46 +1,64 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/style-prestamo.css">
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/style-prestamo.css">
+
     <title>Biblioteca ETP - Préstamos</title>
 </head>
 <body>
+
     <header class="encabezado-principal">
         <div class="logo-biblioteca">Biblioteca ETP</div>
+
         <nav class="barra-navegacion">
             <ul class="lista-navegacion">
+
                 <li class="item-menu">
-                    <a href="../Index.html" class="enlace-menu">Inicio</a>
+                    <a href="../index.html" class="enlace-menu">Inicio</a>
                 </li>
+
                 <li class="item-menu">
                     <a href="carga-libros.html" class="enlace-menu">Carga de Libros</a>
                 </li>
+
                 <li class="item-menu">
                     <a href="carga-alumnos.html" class="enlace-menu">Carga de Alumnos</a>
                 </li>
+
                 <li class="item-menu">
-                    <a href="prestamos-libros.html" class="enlace-menu activo">Prestamo</a>
+                    <a href="prestamos.libros.html" class="enlace-menu activo">Préstamo</a>
                 </li>
+
             </ul>
         </nav>
     </header>
 
     <main class="contenedor-principal">
+
         <section class="tarjeta-prestamo">
+
             <div class="cabecera-seccion">
                 <h1 class="titulo-seccion">Registrar Préstamo de Libro</h1>
+
                 <button type="button" id="btn-abrir-ventana-rapida" class="boton-ventana">
                     Ventana de Préstamo Rápido
                 </button>
             </div>
 
             <form id="formulario-prestamo" class="formulario-prestamo">
+
                 <div class="fila-campos">
+
                     <div class="grupo-campo">
-                        <label for="filtro-rol-prestamo" class="etiqueta-campo">Solicitante (Alumno/a o Profesor/a)</label>
+                        <label for="filtro-rol-prestamo" class="etiqueta-campo">
+                            Solicitante (Alumno/a o Profesor/a)
+                        </label>
+
                         <select id="filtro-rol-prestamo" class="selector-campo">
                             <option value="Todos">Todos (Alumnos y Profesores)</option>
                             <option value="Alumno/a">Solo Alumnos/as</option>
@@ -49,49 +67,81 @@
                     </div>
 
                     <div class="grupo-campo">
-                        <label for="select-persona" class="etiqueta-campo">Seleccionar Persona *</label>
+                        <label for="select-persona" class="etiqueta-campo">
+                            Seleccionar Persona *
+                        </label>
+
                         <select id="select-persona" class="selector-campo" required></select>
                     </div>
+
                 </div>
 
                 <div class="fila-campos">
+
                     <div class="grupo-campo">
-                        <label for="select-libro" class="etiqueta-campo">Seleccionar Libro *</label>
+                        <label for="select-libro" class="etiqueta-campo">
+                            Seleccionar Libro *
+                        </label>
+
                         <select id="select-libro" class="selector-campo" required></select>
                     </div>
 
                     <div class="grupo-campo">
-                        <label for="select-ejemplar" class="etiqueta-campo">Código de Ejemplar Disponible *</label>
+                        <label for="select-ejemplar" class="etiqueta-campo">
+                            Código de Ejemplar Disponible *
+                        </label>
+
                         <select id="select-ejemplar" class="selector-campo" required></select>
                     </div>
+
                 </div>
 
                 <div class="fila-campos">
+
                     <div class="grupo-campo">
-                        <label for="fecha-prestamo" class="etiqueta-campo">Fecha de Préstamo *</label>
+                        <label for="fecha-prestamo" class="etiqueta-campo">
+                            Fecha de Préstamo *
+                        </label>
+
                         <input type="date" id="fecha-prestamo" class="entrada-texto" required>
                     </div>
 
                     <div class="grupo-campo">
-                        <label for="fecha-devolucion" class="etiqueta-campo">Fecha Estimada de Devolución *</label>
+                        <label for="fecha-devolucion" class="etiqueta-campo">
+                            Fecha Estimada de Devolución *
+                        </label>
+
                         <input type="date" id="fecha-devolucion" class="entrada-texto" required>
                     </div>
+
                 </div>
 
                 <div class="acciones-formulario">
-                    <button type="submit" class="boton-primario">Confirmar Préstamo</button>
+                    <button type="submit" class="boton-primario">
+                        Confirmar Préstamo
+                    </button>
                 </div>
+
             </form>
+
         </section>
 
         <section class="tarjeta-listado">
+
             <div class="encabezado-listado">
-                <h2 class="titulo-seccion">Préstamos Activos y Registrados</h2>
+
+                <h2 class="titulo-seccion">
+                    Préstamos Activos y Registrados
+                </h2>
+
                 <input type="text" id="buscador-prestamos" class="entrada-busqueda" placeholder="Buscar por persona, DNI, libro o código...">
+
             </div>
 
             <div class="contenedor-tabla">
+
                 <table class="tabla-prestamos">
+
                     <thead>
                         <tr>
                             <th>Tipo</th>
@@ -106,24 +156,45 @@
                             <th>Acción</th>
                         </tr>
                     </thead>
+
                     <tbody id="cuerpo-tabla-prestamos"></tbody>
+
                 </table>
+
             </div>
+
         </section>
+
     </main>
 
     <!-- Ventana emergente / modal para prestar rápido -->
+
     <div id="modal-prestamo" class="fondo-modal oculto">
+
         <div class="contenido-modal">
+
             <div class="cabecera-modal">
+
                 <div>
-                    <h3 class="titulo-modal">Ventana Rápida de Préstamo</h3>
-                    <p class="subtitulo-modal">Asigná un ejemplar disponible a un alumno o profesor</p>
+                    <h3 class="titulo-modal">
+                        Ventana Rápida de Préstamo
+                    </h3>
+
+                    <p class="subtitulo-modal">
+                        Asigná un ejemplar disponible a un alumno o profesor
+                    </p>
                 </div>
-                <button type="button" id="btn-cerrar-modal-prestamo" class="boton-cerrar">✕</button>
+
+                <button type="button" id="btn-cerrar-modal-prestamo" class="boton-cerrar">
+                    ✕
+                </button>
+
             </div>
+
             <div id="contenido-modal-clonado"></div>
+
         </div>
+
     </div>
 
     <footer class="pie-pagina">
@@ -131,5 +202,6 @@
     </footer>
 
     <script src="../js/prestamo.js"></script>
+
 </body>
 </html>
