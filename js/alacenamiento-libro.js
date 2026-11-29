@@ -102,7 +102,6 @@ function construirCatalogoDesdeRegistros() {
     }));
 }
 
-// Elementos del DOM
 const formularioLibro = document.getElementById("formulario-libro");
 const grillaLibros = document.getElementById("grilla-libros");
 const contadorLibros = document.getElementById("contador-libros");

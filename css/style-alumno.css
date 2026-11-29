@@ -1,4 +1,3 @@
-/* Reinicio básico para asegurar proporciones */
 * {
     box-sizing: border-box;
 }
@@ -10,7 +9,6 @@ body {
     color: #333333;
 }
 
-/* Animaciones clave (Keyframes) */
 @keyframes aparecerTarjeta {
     from {
         opacity: 0;
@@ -49,7 +47,6 @@ body {
     }
 }
 
-/* Contenedor principal de la página */
 .contenedor-principal {
     max-width: 1200px;
     margin: 30px auto;
@@ -59,7 +56,6 @@ body {
     gap: 30px;
 }
 
-/* Estilo compartido para las tarjetas (Formulario y Tabla) */
 .tarjeta-formulario,
 .tarjeta-listado {
     background-color: #ffffff;
@@ -82,7 +78,6 @@ body {
     padding-bottom: 10px;
 }
 
-/* Estructura del Formulario */
 .formulario-carga {
     display: flex;
     flex-direction: column;
@@ -95,7 +90,6 @@ body {
     gap: 20px;
 }
 
-/* Curso y División juntos uno al lado del otro */
 .fila-curso-division {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -114,7 +108,6 @@ body {
     color: #475569;
 }
 
-/* Botones de selección con marcado automático al seleccionar */
 .grupo-botones-opcion {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -151,7 +144,6 @@ body {
         box-shadow 0.25s ease;
 }
 
-/* Círculo indicador que se marca cuando está seleccionado */
 .indicador-marca {
     width: 12px;
     height: 12px;
@@ -197,7 +189,6 @@ body {
     transform: scale(0.96);
 }
 
-/* Estado marcado al seleccionar la opción (vía :checked o clase .activo desde JS) */
 .input-opcion-radio:checked + .boton-opcion,
 .boton-opcion.activo {
     background-color: var(--color-seleccion, #2563eb);
@@ -225,7 +216,6 @@ body {
     z-index: 1;
 }
 
-/* Inputs */
 .entrada-texto,
 .entrada-busqueda {
     padding: 10px 12px;
@@ -244,7 +234,6 @@ body {
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-/* Botones principales del Formulario (Guardar y Limpiar) */
 .contenedor-botones {
     display: flex;
     gap: 12px;
@@ -314,7 +303,6 @@ body {
     box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
 }
 
-/* Sección de Listado y Buscador */
 .encabezado-listado {
     display: flex;
     justify-content: space-between;
@@ -337,7 +325,6 @@ body {
     max-width: 300px;
 }
 
-/* Tabla de Registros */
 .contenedor-tabla {
     width: 100%;
     overflow-x: auto;
@@ -372,7 +359,6 @@ body {
     background-color: #f1f5f9;
 }
 
-/* Clases animadas listas para los botones que agregues desde JS en la columna Acciones */
 .btn-accion {
     padding: 6px 12px;
     border: none;
@@ -412,7 +398,6 @@ body {
     box-shadow: 0 3px 8px rgba(239, 68, 68, 0.35);
 }
 
-/* Adaptación para pantallas pequeñas */
 @media (max-width: 768px) {
     .fila-doble {
         grid-template-columns: 1fr;
