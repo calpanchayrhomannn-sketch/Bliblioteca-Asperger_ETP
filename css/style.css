@@ -152,6 +152,151 @@ textarea:focus-visible {
     outline-offset: 3px;
 }
 
+/* =====================================
+   PÁGINA PRINCIPAL - INICIO
+===================================== */
+
+/* PORTADA */
+.portada {
+    background: linear-gradient(120deg, #142b4a, #1e4775);
+    color: #ffffff;
+    padding: 65px 45px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(20, 43, 74, 0.18);
+    margin-bottom: 55px;
+}
+
+.etiqueta-portada {
+    display: inline-block;
+    color: #8de5f5;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.portada h1 {
+    font-size: 2.4rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    max-width: 700px;
+}
+
+.descripcion-portada {
+    color: #e1edf7;
+    font-size: 1.05rem;
+    max-width: 700px;
+    margin-bottom: 28px;
+}
+
+.acciones-portada {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.boton-principal,
+.boton-secundario {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.25s ease;
+}
+
+.boton-principal {
+    background-color: #19a7ce;
+    color: #ffffff;
+}
+
+.boton-principal:hover {
+    background-color: #1188aa;
+    transform: translateY(-2px);
+}
+
+.boton-secundario {
+    background-color: #ffffff;
+    color: #142b4a;
+}
+
+.boton-secundario:hover {
+    background-color: #e8f7fc;
+    transform: translateY(-2px);
+}
+
+/* ACCESOS PRINCIPALES */
+.seccion-servicios {
+    margin-bottom: 45px;
+}
+
+.seccion-servicios h2 {
+    color: #142b4a;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.subtitulo-servicios {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.tarjetas-servicios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.tarjeta-servicio {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(20, 43, 74, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 25px rgba(20, 43, 74, 0.13);
+}
+
+.icono-servicio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: #e8f7fc;
+    color: #087b9e;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.tarjeta-servicio h3 {
+    color: #142b4a;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.tarjeta-servicio p {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.tarjeta-servicio a {
+    color: #087b9e;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.tarjeta-servicio a:hover {
+    color: #142b4a;
+    text-decoration: underline;
+}
+
 /* ADAPTACIÓN A CELULARES */
 @media (max-width: 768px) {
 
@@ -187,6 +332,28 @@ textarea:focus-visible {
         margin-top: 25px;
         padding: 20px 12px;
     }
+
+    .portada {
+        padding: 40px 25px;
+        margin-bottom: 35px;
+    }
+
+    .portada h1 {
+        font-size: 1.8rem;
+    }
+
+    .descripcion-portada {
+        font-size: 0.95rem;
+    }
+
+    .tarjetas-servicios {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .seccion-servicios h2 {
+        font-size: 1.5rem;
+    }
 }
 
 /* PANTALLAS PEQUEÑAS */
@@ -203,6 +370,22 @@ textarea:focus-visible {
 
     .contenedor-principal {
         padding: 0 12px;
+    }
+
+    .portada {
+        padding: 30px 18px;
+    }
+
+    .portada h1 {
+        font-size: 1.5rem;
+    }
+
+    .acciones-portada {
+        flex-direction: column;
+    }
+
+    .acciones-portada a {
+        text-align: center;
     }
 }
 
