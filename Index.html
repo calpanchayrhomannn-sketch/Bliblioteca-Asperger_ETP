@@ -1,34 +1,175 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <title>Biblioteca</title>
+
+    <meta name="description" content="Sistema de gestión de la Biblioteca Escolar de la Escuela Técnica Provincial N° 1.">
+
+    <title>Biblioteca Escolar | ETP N° 1</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
 </head>
+
 <body>
+
+    <!-- ENCABEZADO PRINCIPAL -->
     <header class="encabezado-principal">
-        <div class="logo-biblioteca">Biblioteca ETP</div>
+
+        <div class="logo-biblioteca">
+            Biblioteca ETP
+        </div>
+
         <nav class="barra-navegacion">
             <ul class="lista-navegacion">
+
                 <li class="item-menu">
-                    <a href="index.html" class="enlace-menu">Inicio</a>
+                    <a href="index.html" class="enlace-menu">
+                        Inicio
+                    </a>
                 </li>
+
                 <li class="item-menu">
-                    <a href="html/carga-libros.html" class="enlace-menu">Carga de Libros</a>
+                    <a href="html/carga-libros.html" class="enlace-menu">
+                        Libros
+                    </a>
                 </li>
+
                 <li class="item-menu">
-                    <a href="html/carga-alumnos.html" class="enlace-menu">Carga de Alumnos</a>
+                    <a href="html/carga-alumnos.html" class="enlace-menu">
+                        Alumnos
+                    </a>
                 </li>
+
                 <li class="item-menu">
-                    <a href="html/prestamos-libros.html" class="enlace-menu">Prestamo</a>
+                    <a href="html/prestamos.libros.html" class="enlace-menu">
+                        Préstamos
+                    </a>
                 </li>
+
             </ul>
         </nav>
+
     </header>
 
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor-principal">
+
+        <!-- PRESENTACIÓN -->
+        <section class="portada">
+
+            <p class="etiqueta-portada">
+                SISTEMA DE GESTIÓN BIBLIOTECARIA
+            </p>
+
+            <h1>
+                Bienvenidos a la Biblioteca Escolar
+            </h1>
+
+            <p class="descripcion-portada">
+                La biblioteca es un espacio destinado a fomentar
+                la lectura, el aprendizaje y el acceso al conocimiento.
+                Desde este sistema se pueden gestionar los libros,
+                los alumnos y los préstamos de la institución.
+            </p>
+
+            <div class="acciones-portada">
+
+                <a href="html/carga-libros.html" class="boton-principal">
+                    Consultar libros
+                </a>
+
+                <a href="html/prestamos.libros.html" class="boton-secundario">
+                    Gestionar préstamos
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- ACCESOS DEL SISTEMA -->
+        <section class="seccion-servicios">
+
+            <h2>Accesos principales</h2>
+
+            <p class="subtitulo-servicios">
+                Seleccione una sección para acceder a sus funciones.
+            </p>
+
+            <div class="tarjetas-servicios">
+
+                <article class="tarjeta-servicio">
+
+                    <div class="icono-servicio">01</div>
+
+                    <h3>Gestión de libros</h3>
+
+                    <p>
+                        Permite acceder al registro y administración
+                        de los libros disponibles en la biblioteca.
+                    </p>
+
+                    <a href="html/carga-libros.html">
+                        Acceder a la sección
+                    </a>
+
+                </article>
+
+                <article class="tarjeta-servicio">
+
+                    <div class="icono-servicio">02</div>
+
+                    <h3>Gestión de alumnos</h3>
+
+                    <p>
+                        Permite consultar y registrar los datos
+                        de los alumnos de la institución.
+                    </p>
+
+                    <a href="html/carga-alumnos.html">
+                        Acceder a la sección
+                    </a>
+
+                </article>
+
+                <article class="tarjeta-servicio">
+
+                    <div class="icono-servicio">03</div>
+
+                    <h3>Gestión de préstamos</h3>
+
+                    <p>
+                        Permite administrar los préstamos
+                        y las devoluciones de libros.
+                    </p>
+
+                    <a href="html/prestamos.libros.html">
+                        Acceder a la sección
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
     <footer class="pie-pagina">
-        <p class="texto-pie">Biblioteca Escolar - Escuela Técnica Provincial N° 1</p>
+
+        <p class="texto-pie">
+            Biblioteca Escolar - Escuela Técnica Provincial N° 1
+        </p>
+
+        <p>
+            Sistema de gestión bibliotecaria
+        </p>
+
     </footer>
+
 </body>
+
 </html>
